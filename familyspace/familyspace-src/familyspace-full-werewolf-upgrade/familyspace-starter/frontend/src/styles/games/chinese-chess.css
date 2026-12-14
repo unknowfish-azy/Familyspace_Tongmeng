@@ -1,0 +1,492 @@
+/* ========================================
+   Chinese Chess Game Styles — 传统风格
+   中国象棋专属样式
+   ======================================== */
+
+/* ---- 页面基础 ---- */
+.xiangqi-page {
+  padding: var(--space-4);
+}
+
+.xiangqi-hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+}
+
+.xiangqi-hero h1 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-3xl);
+  color: var(--color-text-primary);
+}
+
+.xiangqi-hero p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.hero-stars {
+  font-size: 36px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---- 顶部栏 ---- */
+.xiangqi-page .top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.xiangqi-page .top-bar .top-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.xiangqi-page .top-bar h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.xiangqi-page .top-bar p {
+  margin: 2px 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.xiangqi-page .top-status {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-info-light);
+  text-align: center;
+}
+
+.xiangqi-page .top-status.danger {
+  background: var(--color-danger-light);
+  animation: checkPulse 1s ease-in-out infinite;
+}
+
+.xiangqi-page .top-status.ended {
+  background: var(--color-warning-light);
+}
+
+.xiangqi-page .top-status strong {
+  display: block;
+  font-size: var(--font-size-md);
+}
+
+.xiangqi-page .top-status span {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* ---- 三栏布局 Main Shell ---- */
+.xiangqi-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr 310px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* ---- 左右面板 ---- */
+.xiangqi-shell .panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 玩家卡片 */
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  transition: all var(--transition-fast);
+}
+
+.player-card.active {
+  background: var(--color-brand-amber);
+  box-shadow: var(--shadow-glow-gold);
+}
+
+.player-card .avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+}
+
+.player-card .avatar.red-avatar {
+  background: linear-gradient(135deg, #fde8e8, #f5c0c0);
+  color: var(--chess-red);
+}
+
+.player-card .avatar.black-avatar {
+  background: linear-gradient(135deg, #e8e8f0, #c0c0d0);
+  color: var(--chess-black);
+}
+
+.player-card h3 {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.player-card p {
+  margin: 2px 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* 被吃棋子展示 */
+.captured-box {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+  min-height: 60px;
+}
+
+.captured-box.red-box {
+  background: rgba(192, 57, 43, 0.05);
+  border: 1px solid rgba(192, 57, 43, 0.1);
+}
+
+.captured-box.black-box {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.captured-box b {
+  display: block;
+  font-size: var(--font-size-xs);
+  margin-bottom: 4px;
+  color: var(--color-text-muted);
+}
+
+.captured-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mini-piece {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--chess-piece-ivory);
+  box-shadow: 1px 1px 3px var(--chess-piece-shadow);
+}
+
+.mini-piece.red { color: var(--chess-red); border: 1px solid var(--chess-red); }
+.mini-piece.black { color: var(--chess-black); border: 1px solid #555; }
+
+/* 操作按钮区 */
+.control-box {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: rgba(0,0,0,0.02);
+  margin-bottom: var(--space-3);
+}
+
+.control-box h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.control-box .tip {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
+
+/* ---- 棋盘面板 Board Panel ---- */
+.board-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 棋盘容器 */
+.chess-board-wrap {
+  position: relative;
+  padding: var(--space-4);
+}
+
+.chess-board {
+  position: relative;
+  width: min(520px, 75vw);
+  height: calc(min(520px, 75vw) * 1.1);
+  background: linear-gradient(135deg, var(--chess-board-wood), var(--chess-board-dark));
+  border-radius: 8px;
+  box-shadow:
+    0 4px 16px var(--chess-piece-shadow),
+    inset 0 2px 8px rgba(255,255,255,0.15);
+  border: 3px solid #6b3a1f;
+}
+
+/* 网格线层 */
+.chess-grid {
+  position: absolute;
+  inset: 6%;
+  pointer-events: none;
+}
+
+/* 河界 */
+.chess-river {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 46%;
+  height: 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-kai);
+  font-size: clamp(18px, 2.5vw, 28px);
+  color: rgba(0,0,0,0.25);
+  letter-spacing: 6px;
+  pointer-events: none;
+}
+
+/* 棋子点 */
+.chess-points {
+  position: absolute;
+  inset: 6%;
+}
+
+.chess-point {
+  position: absolute;
+  width: 10%;
+  height: 9%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: all var(--transition-fast);
+}
+
+.chess-point:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+.chess-point.legal-target::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-round);
+  background: rgba(77, 212, 134, 0.6);
+  pointer-events: none;
+}
+
+.chess-point.capture-target::after {
+  content: '';
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-round);
+  border: 2px solid var(--color-danger);
+  pointer-events: none;
+}
+
+.chess-point.last-from,
+.chess-point.last-to {
+  background: rgba(240, 192, 64, 0.15);
+}
+
+/* 棋子 Piece */
+.chess-piece {
+  width: 88%;
+  height: 88%;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-kai);
+  font-size: clamp(14px, 1.8vw, 22px);
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+  transition: all var(--transition-fast);
+}
+
+.chess-piece.red-piece {
+  background: radial-gradient(circle at 35% 35%, #fef8f0, var(--chess-piece-ivory) 60%, #d4c4a8);
+  color: var(--chess-red);
+  border: 2px solid #c0392b;
+  box-shadow: 2px 3px 6px var(--chess-piece-shadow);
+}
+
+.chess-piece.black-piece {
+  background: radial-gradient(circle at 35% 35%, #fef8f0, var(--chess-piece-ivory) 60%, #d4c4a8);
+  color: var(--chess-black);
+  border: 2px solid #2c3e50;
+  box-shadow: 2px 3px 6px var(--chess-piece-shadow);
+}
+
+.chess-piece.selected {
+  animation: pieceLift 0.3s ease forwards;
+  box-shadow: 0 0 20px rgba(240, 192, 64, 0.6);
+  border-color: var(--wolf-gold);
+}
+
+/* 将军闪烁 */
+.chess-piece.in-check {
+  animation: checkPulse 0.8s ease-in-out infinite;
+}
+
+/* ---- 右侧面板 ---- */
+.right-panel {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* 棋谱 Notation */
+.notation-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--font-size-sm);
+}
+
+.notation-row .move-no {
+  font-weight: 700;
+  color: var(--color-text-muted);
+  min-width: 28px;
+}
+
+.notation-row .red-move { color: var(--chess-red); }
+.notation-row .black-move { color: var(--chess-black); }
+
+/* 统计面板 */
+.stats-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.stat-item {
+  text-align: center;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: rgba(0,0,0,0.02);
+}
+
+.stat-item .stat-value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+.stat-item .stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* ---- 棋钟 ---- */
+.clock-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+  background: rgba(0,0,0,0.05);
+  border-radius: var(--radius-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-display .clock-side {
+  font-size: var(--font-size-md);
+  font-weight: 700;
+}
+
+.clock-display .clock-side.running {
+  color: var(--color-success);
+}
+
+.clock-display .clock-divider {
+  color: var(--color-text-muted);
+}
+
+/* ---- 结果弹窗 ---- */
+.result-dialog h2 {
+  text-align: center;
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--space-4);
+}
+
+.result-dialog h2.red-wins { color: var(--chess-red); }
+.result-dialog h2.black-wins { color: var(--chess-black); }
+.result-dialog h2.draw { color: var(--color-warning); }
+
+/* ---- 响应式 ---- */
+@media (max-width: 1100px) {
+  .xiangqi-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .chess-board {
+    width: min(460px, 90vw);
+    height: calc(min(460px, 90vw) * 1.1);
+  }
+}
+
+@media (max-width: 680px) {
+  .xiangqi-hero {
+    padding: var(--space-3);
+  }
+
+  .xiangqi-page .top-bar {
+    flex-direction: column;
+  }
+
+  .chess-board {
+    width: min(380px, 95vw);
+    height: calc(min(380px, 95vw) * 1.1);
+  }
+
+  .chess-piece {
+    font-size: clamp(12px, 4vw, 16px);
+  }
+
+  .control-grid {
+    grid-template-columns: 1fr;
+  }
+}

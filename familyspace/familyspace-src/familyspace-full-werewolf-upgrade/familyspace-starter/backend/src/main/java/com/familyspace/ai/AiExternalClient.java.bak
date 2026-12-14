@@ -1,0 +1,118 @@
+package com.familyspace.ai;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+@Service
+public class AiExternalClient {
+    private final ObjectMapper objectMapper;
+    private final HttpClient httpClient = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+
+    @Value("${app.ai.provider:LOCAL_RULE_AI}")
+    private String legacyProvider;
+    @Value("${app.ai.default-provider:}")
+    private String defaultProvider;
+
+    @Value("${app.ai.deepseek.enabled:false}")
+    private boolean deepseekEnabledLegacy;
+    @Value("${app.ai.deepseek.api-key:}")
+    private String deepseekKeyLegacy;
+    @Value("${app.ai.deepseek.endpoint:https://api.deepseek.com/chat/completions}")
+    private String deepseekEndpointLegacy;
+    @Value("${app.ai.providers.deepseek.enabled:false}")
+    private boolean deepseekEnabled;
+    @Value("${app.ai.providers.deepseek.api-key:}")
+    private String deepseekKey;
+    @Value("${app.ai.providers.deepseek.endpoint:https://api.deepseek.com/chat/completions}")
+    private String deepseekEndpoint;
+    @Value("${app.ai.providers.deepseek.model:deepseek-chat}")
+    private String deepseekModel;
+
+    @Value("${app.ai.providers.doubao.enabled:false}")
+    private boolean doubaoEnabled;
+    @Value("${app.ai.providers.doubao.api-key:}")
+    private String doubaoKey;
+    @Value("${app.ai.providers.doubao.endpoint:}")
+    private String doubaoEndpoint;
+    @Value("${app.ai.providers.doubao.model:}")
+    private String doubaoModel;
+
+    @Value("${app.ai.providers.yuanbao.enabled:false}")
+    private boolean yuanbaoEnabled;
+    @Value("${app.ai.providers.yuanbao.api-key:}")
+    private String yuanbaoKey;
+    @Value("${app.ai.providers.yuanbao.endpoint:}")
+    private String yuanbaoEndpoint;
+    @Value("${app.ai.providers.yuanbao.model:}")
+    private String yuanbaoModel;
+
+    public AiExternalClient(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
+    }
+
+    public String preferredProvider(String requested) {
+        if (requested != null && !requested.isBlank()) return requested.trim().toLowerCase();
+        if (defaultProvider != null && !defaultProvider.isBlank()) return defaultProvider.trim().toLowerCase();
+        if (legacyProvider != null && !legacyProvider.isBlank()) return legacyProvider.trim().toLowerCase();
+        return "local";
+    }
+
+    public Optional<String> chat(String requestedProvider, String systemPrompt, String userPrompt) {
+        String provider = preferredProvider(requestedProvider);
+        if (provider.contains("deepseek")) {
+            String key = !blank(deepseekKey) ? deepseekKey : deepseekKeyLegacy;
+            String endpoint = !blank(deepseekEndpoint) ? deepseekEndpoint : deepseekEndpointLegacy;
+            boolean enabled = deepseekEnabled || deepseekEnabledLegacy;
+            return callOpenAiCompatible(enabled, endpoint, key, blank(deepseekModel) ? "deepseek-chat" : deepseekModel, systemPrompt, userPrompt);
+        }
+        if (provider.contains("doubao")) {
+            return callOpenAiCompatible(doubaoEnabled, doubaoEndpoint, doubaoKey, doubaoModel, systemPrompt, userPrompt);
+        }
+        if (provider.contains("yuanbao")) {
+            return callOpenAiCompatible(yuanbaoEnabled, yuanbaoEndpoint, yuanbaoKey, yuanbaoModel, systemPrompt, userPrompt);
+        }
+        return Optional.empty();
+    }
+
+    private Optional<String> callOpenAiCompatible(boolean enabled, String endpoint, String apiKey, String model, String systemPrompt, String userPrompt) {
+        if (!enabled || blank(endpoint) || blank(apiKey) || blank(model)) return Optional.empty();
+        try {
+            Map<String, Object> body = Map.of(
+                    "model", model,
+                    "temperature", 0.6,
+                    "messages", List.of(
+                            Map.of("role", "system", "content", systemPrompt),
+                            Map.of("role", "user", "content", userPrompt)
+                    )
+            );
+            String json = objectMapper.writeValueAsString(body);
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(endpoint))
+                    .timeout(Duration.ofSeconds(20))
+                    .header("Content-Type", "application/json")
+                    .header("Authorization", "Bearer " + apiKey)
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() < 200 || response.statusCode() >= 300) return Optional.empty();
+            JsonNode root = objectMapper.readTree(response.body());
+            String content = root.path("choices").path(0).path("message").path("content").asText("");
+            return blank(content) ? Optional.empty() : Optional.of(content.trim());
+        } catch (Exception ignored) {
+            return Optional.empty();
+        }
+    }
+
+    private boolean blank(String value) { return value == null || value.trim().isEmpty() || value.contains("替换为"); }
+}

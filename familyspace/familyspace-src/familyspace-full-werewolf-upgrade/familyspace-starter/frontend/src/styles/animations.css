@@ -1,0 +1,214 @@
+/* ========================================
+   FamilySpace Animation Library
+   共享动画库 — 通用 + 游戏专属动画
+   ======================================== */
+
+/* ---- 通用淡入淡出 Fade ---- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ---- 滑入滑出 Slide ---- */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(24px); }
+}
+
+/* ---- 缩放 Scale ---- */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes scaleOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.8); }
+}
+@keyframes scaleBounce {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ---- 脉动 Pulse ---- */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.85; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(240, 192, 64, 0.3); }
+  50% { box-shadow: 0 0 24px rgba(240, 192, 64, 0.7); }
+}
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 0 6px rgba(231, 76, 60, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(231, 76, 60, 0.7); }
+}
+
+/* ---- 旋转 Spin ---- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- 闪烁 Shimmer ---- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ---- 浮动 Float ---- */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-12px); }
+}
+
+/* ========================================
+   游戏专属动画 Game-Specific Animations
+   ======================================== */
+
+/* ---- 狼人杀：天黑/天亮过渡 Werewolf Night/Day ---- */
+@keyframes nightToDay {
+  0% { background: var(--wolf-night); }
+  40% { background: linear-gradient(180deg, #1a1d4a 0%, #3a3060 40%, #6a5080 100%); }
+  70% { background: linear-gradient(180deg, #4a6080 0%, #8ab0d0 60%, #f5d890 100%); }
+  100% { background: linear-gradient(180deg, #8098c0 0%, #d4c8a0 60%, #fff6e8 100%); }
+}
+@keyframes dayToNight {
+  0% { background: linear-gradient(180deg, #8098c0 0%, #d4c8a0 60%, #fff6e8 100%); }
+  50% { background: linear-gradient(180deg, #3a3060 0%, #1a1d4a 60%, #0a0b1e 100%); }
+  100% { background: var(--wolf-night); }
+}
+
+/* ---- 狼人杀：身份卡牌翻转 Role Card Flip ---- */
+@keyframes cardReveal {
+  0% { transform: rotateY(0deg); }
+  50% { transform: rotateY(90deg); }
+  100% { transform: rotateY(0deg); }
+}
+
+/* ---- 狼人杀：投票标记 Vote Cast ---- */
+@keyframes voteCast {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ---- 斗地主：发牌 Card Deal ---- */
+@keyframes cardDeal {
+  from { transform: translate(calc(var(--deal-from-x) * 1px), calc(var(--deal-from-y) * 1px)) rotate(calc(var(--deal-rot) * 1deg)); opacity: 0; }
+  to { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+}
+
+/* ---- 斗地主：炸弹爆炸 Bomb Explosion ---- */
+@keyframes bombExplode {
+  0% { transform: scale(0.5); opacity: 1; }
+  30% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ---- 斗地主：倍数翻倍 Multiplier Bump ---- */
+@keyframes multiplierBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+/* ---- 象棋：走棋 Piece Move ---- */
+@keyframes pieceLift {
+  0% { transform: translateY(0); box-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+  50% { transform: translateY(-8px); box-shadow: 2px 8px 12px rgba(0,0,0,0.35); }
+  100% { transform: translateY(0); box-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+}
+@keyframes checkPulse {
+  0%, 100% { border-color: #e74c3c; box-shadow: 0 0 8px rgba(231, 76, 60, 0.3); }
+  50% { border-color: #ff6b6b; box-shadow: 0 0 24px rgba(231, 76, 60, 0.7); }
+}
+
+/* ---- 五子棋：落子 Stone Placement ---- */
+@keyframes stonePlace {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ---- 五子棋：获胜连线高亮 Win Line Glow ---- */
+@keyframes winLineGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.5) drop-shadow(0 0 6px rgba(240, 192, 64, 0.8)); }
+}
+
+/* ---- 麻将：摸牌 Draw Tile ---- */
+@keyframes tileDraw {
+  from { transform: translateY(-20px); opacity: 0.5; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ---- 麻将：打牌 Discard ---- */
+@keyframes tileDiscard {
+  from { transform: translateY(0) scale(1); opacity: 1; }
+  to { transform: translateY(8px) scale(0.95); opacity: 0.8; }
+}
+
+/* ---- 通用：倒计时脉冲 Timer Pulse ---- */
+@keyframes timerUrgent {
+  0%, 100% { color: inherit; }
+  50% { color: #e74c3c; font-weight: bold; }
+}
+
+/* ---- 通用：结算弹窗出现 Result Popup ---- */
+@keyframes resultSlideIn {
+  0% { transform: translateY(60px) scale(0.9); opacity: 0; }
+  60% { transform: translateY(-8px) scale(1.02); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* ========================================
+   动画工具类 Animation Utility Classes
+   ======================================== */
+
+.anim-fade-in { animation: fadeIn var(--transition-normal) forwards; }
+.anim-fade-out { animation: fadeOut var(--transition-normal) forwards; }
+.anim-slide-up { animation: slideInUp var(--transition-normal) forwards; }
+.anim-slide-down { animation: slideInDown var(--transition-normal) forwards; }
+.anim-scale-in { animation: scaleIn var(--transition-bounce) forwards; }
+.anim-scale-bounce { animation: scaleBounce var(--transition-bounce) forwards; }
+.anim-pulse { animation: pulse 2s ease-in-out infinite; }
+.anim-spin { animation: spin 1s linear infinite; }
+.anim-shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent); background-size: 200% 100%; animation: shimmer 2s ease-in-out infinite; }
+
+/* Vue transition classes */
+.fade-enter-active { transition: opacity var(--transition-normal); }
+.fade-leave-active { transition: opacity var(--transition-fast); }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.slide-up-enter-active { transition: all var(--transition-normal); }
+.slide-up-leave-active { transition: all var(--transition-fast); }
+.slide-up-enter-from, .slide-up-leave-to { opacity: 0; transform: translateY(16px); }
+
+.scale-enter-active { transition: all var(--transition-bounce); }
+.scale-leave-active { transition: all var(--transition-fast); }
+.scale-enter-from, .scale-leave-to { opacity: 0; transform: scale(0.8); }

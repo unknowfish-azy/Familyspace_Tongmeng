@@ -1,0 +1,159 @@
+/* ========================================
+   FamilySpace Design Token System
+   设计令牌系统 — 所有游戏样式的基础
+   ======================================== */
+
+:root {
+  /* ---- 主色调 Color Palette ---- */
+  --color-canvas: #fff6e8;
+  --color-canvas-warm: #fef9f0;
+  --color-canvas-cool: #f5fbff;
+  --color-surface: rgba(255, 255, 255, 0.74);
+  --color-surface-strong: rgba(255, 255, 255, 0.9);
+  --color-surface-glass: rgba(255, 255, 255, 0.62);
+  --color-overlay: rgba(0, 0, 0, 0.45);
+  --color-overlay-light: rgba(0, 0, 0, 0.2);
+
+  /* 品牌色 Brand Colors */
+  --color-brand-gold: #ffdd8a;
+  --color-brand-gold-deep: #e7b66a;
+  --color-brand-amber: #fff0c2;
+  --color-brand-purple: #667eea;
+  --color-brand-purple-deep: #764ba2;
+  --color-brand-rose: #fff0f5;
+
+  /* 语义色 Semantic Colors */
+  --color-success: #4dd486;
+  --color-success-light: #e6f9f0;
+  --color-danger: #e85555;
+  --color-danger-light: #fde8e8;
+  --color-warning: #f0a040;
+  --color-warning-light: #fef3e0;
+  --color-info: #5b9bd5;
+  --color-info-light: #e8f2fb;
+
+  /* 文字色 Text Colors */
+  --color-text-primary: #362d29;
+  --color-text-secondary: #5e514b;
+  --color-text-muted: #8d7260;
+  --color-text-inverse: #ffffff;
+  --color-text-disabled: #b0a090;
+
+  /* 边框色 Border Colors */
+  --color-line: rgba(164, 132, 96, 0.16);
+  --color-line-strong: rgba(164, 132, 96, 0.28);
+  --color-line-card: rgba(255, 255, 255, 0.86);
+  --color-line-post: rgba(180, 150, 110, 0.12);
+
+  /* ---- 狼人杀专属色 Werewolf Colors ---- */
+  --wolf-red: #c0392b;
+  --wolf-red-dark: #8b1a1a;
+  --wolf-night: #0a0b1e;
+  --wolf-night-mid: #161840;
+  --wolf-night-light: #1a1d4a;
+  --wolf-gold: #f0c040;
+  --wolf-green: #27ae60;
+  --wolf-panel: rgba(20, 24, 50, 0.85);
+  --wolf-text: #e0d8c8;
+  --wolf-text-muted: #908878;
+
+  /* ---- 斗地主专属色 Doudizhu Colors ---- */
+  --ddz-felt: #0d5e2e;
+  --ddz-felt-dark: #0a3d1f;
+  --ddz-felt-light: #1a7d45;
+  --ddz-card-back: #1a3a6e;
+  --ddz-red: #d43838;
+  --ddz-black: #1a1a1a;
+  --ddz-joker-red: #e74c3c;
+  --ddz-joker-black: #2c3e50;
+
+  /* ---- 象棋专属色 Chess Colors ---- */
+  --chess-board-wood: #d4a057;
+  --chess-board-dark: #b8860b;
+  --chess-board-light: #f0d89c;
+  --chess-red: #c0392b;
+  --chess-black: #1a1a2e;
+  --chess-piece-ivory: #f5e6d3;
+  --chess-piece-shadow: rgba(0, 0, 0, 0.25);
+
+  /* ---- 麻将专属色 Mahjong Colors ---- */
+  --mj-felt: #1a6b3c;
+  --mj-felt-dark: #124a2a;
+  --mj-tile-bone: #f8f0e0;
+  --mj-tile-back: #3a6b4a;
+  --mj-wan: #c0392b;
+  --mj-tiao: #27ae60;
+  --mj-tong: #2980b9;
+  --mj-zi: #2c3e50;
+
+  /* ---- 五子棋专属色 Gomoku Colors ---- */
+  --go-board-wood: #e8d5a3;
+  --go-board-line: #5a4a3a;
+  --go-stone-black: #1a1a1a;
+  --go-stone-white: #f5f5f0;
+  --go-hint-blue: #4a90d9;
+  --go-last-red: #e74c3c;
+  --go-win-gold: #f0c040;
+
+  /* ---- 字体 Typography ---- */
+  --font-display: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  --font-body: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  --font-kai: 'KaiTi', 'STKaiti', '楷体', serif;
+  --font-size-xs: 0.7rem;
+  --font-size-sm: 0.8rem;
+  --font-size-base: 0.95rem;
+  --font-size-md: 1.1rem;
+  --font-size-lg: 1.3rem;
+  --font-size-xl: 1.6rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: clamp(28px, 4vw, 42px);
+
+  /* ---- 间距 Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+
+  /* ---- 阴影 Elevation ---- */
+  --shadow-sm: 0 2px 8px rgba(112, 86, 64, 0.08);
+  --shadow-card: 0 18px 46px rgba(112, 86, 64, 0.14);
+  --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.25);
+  --shadow-tooltip: 0 4px 16px rgba(0, 0, 0, 0.15);
+  --shadow-glow-gold: 0 0 20px rgba(240, 192, 64, 0.4);
+  --shadow-glow-red: 0 0 16px rgba(231, 76, 60, 0.3);
+
+  /* ---- 圆角 Border Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-round: 50%;
+
+  /* ---- 过渡 Transition ---- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+  --transition-bounce: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Z-Index 层级 ---- */
+  --z-base: 1;
+  --z-dropdown: 50;
+  --z-sticky: 80;
+  --z-overlay: 90;
+  --z-modal: 100;
+  --z-toast: 110;
+  --z-tooltip: 120;
+
+  /* ---- 响应式断点 Responsive Breakpoints ---- */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+  --bp-wide: 1440px;
+  --sidebar-width: 245px;
+}

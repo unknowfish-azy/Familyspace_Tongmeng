@@ -1,0 +1,383 @@
+/* ========================================
+   Gomoku Game Styles — 禅意/极简风格
+   五子棋专属样式
+   ======================================== */
+
+/* ---- 页面基础 ---- */
+.gomoku-page {
+  padding: var(--space-4);
+  background:
+    url('/images/820fd88ce4f6f006eaff2eb34bb5352b.jpg') no-repeat center center / cover,
+    linear-gradient(135deg, #f5e6d0, #e8d5b8 40%, #dcc8a0);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.gomoku-hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-card);
+}
+
+.gomoku-hero h1 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-3xl);
+}
+
+.gomoku-hero p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  max-width: 760px;
+  line-height: 1.7;
+}
+
+/* ---- 游戏布局 ---- */
+.gomoku-page .game-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-4);
+}
+
+/* ---- 棋盘卡片 ---- */
+.gomoku-page .board-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+}
+
+/* 房间标题行 */
+.room-title-row {
+  margin-bottom: var(--space-3);
+}
+
+.room-title-row h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.room-title-row .meta-line {
+  margin: 4px 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.room-title-row .meta-line strong {
+  color: var(--color-text-primary);
+  letter-spacing: 1px;
+}
+
+/* 标签行 */
+.gomoku-tags {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+/* 操作按钮行 */
+.gomoku-page .action-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+/* Bot 思考提示 */
+.bot-thinking {
+  text-align: center;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-info-light);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: #2a5a8a;
+  animation: pulse 2s ease-in-out infinite;
+  margin: var(--space-2) 0;
+}
+
+/* ---- 棋盘 Board ---- */
+.board-wrap {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4) 0;
+}
+
+.gomoku-board {
+  --pad: 28px;
+  --cell: min(32px, calc((75vw - 320px - 2 * var(--pad)) / 15));
+  position: relative;
+  width: calc(var(--cell) * 15 + var(--pad) * 2);
+  height: calc(var(--cell) * 15 + var(--pad) * 2);
+  background: linear-gradient(135deg, #f0d89c, var(--go-board-wood) 50%, #d4b87a);
+  border-radius: 6px;
+  box-shadow:
+    0 4px 16px rgba(0,0,0,0.2),
+    inset 0 2px 8px rgba(255,255,255,0.2);
+  border: 3px solid #8b6b3a;
+}
+
+/* 网格线 */
+.gomoku-lines {
+  position: absolute;
+  inset: var(--pad);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent calc(var(--cell) - 1px),
+      var(--go-board-line) calc(var(--cell) - 1px),
+      var(--go-board-line) var(--cell)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent calc(var(--cell) - 1px),
+      var(--go-board-line) calc(var(--cell) - 1px),
+      var(--go-board-line) var(--cell)
+    );
+  pointer-events: none;
+}
+
+/* 星位标记 */
+.gomoku-lines::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* 棋子点 */
+.gomoku-points {
+  position: absolute;
+  inset: var(--pad);
+  /* 网格实际跨度为 cell*14（15条线，14个间隔），去掉右侧和底部多余的1个cell */
+  right: calc(var(--pad) + var(--cell));
+  bottom: calc(var(--pad) + var(--cell));
+}
+
+.gomoku-cell {
+  position: absolute;
+  width: var(--cell);
+  height: var(--cell);
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background var(--transition-fast);
+}
+
+.gomoku-cell:hover:not(:disabled) {
+  background: rgba(255,255,255,0.3);
+  border-radius: 50%;
+}
+
+.gomoku-cell:disabled {
+  cursor: default;
+}
+
+/* ---- 棋子 Stones ---- */
+.stone {
+  display: block;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.gomoku-cell.black .stone {
+  background: radial-gradient(circle at 35% 30%, #555, var(--go-stone-black) 50%, #0a0a0a);
+  box-shadow: 2px 3px 6px rgba(0,0,0,0.4);
+  animation: stonePlace var(--transition-bounce) forwards;
+}
+
+.gomoku-cell.white .stone {
+  background: radial-gradient(circle at 35% 30%, #ffffff, var(--go-stone-white) 50%, #c8c8c0);
+  box-shadow: 2px 3px 6px rgba(0,0,0,0.2);
+  animation: stonePlace var(--transition-bounce) forwards;
+}
+
+/* 获胜棋子高亮 */
+.gomoku-cell.win .stone {
+  animation: winLineGlow 1s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(240, 192, 64, 0.8);
+}
+
+/* 最后落子标记 */
+.gomoku-cell.last::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--go-last-red);
+  animation: fadeIn var(--transition-fast);
+}
+
+/* 提示位置标记 */
+.gomoku-cell.hint::after {
+  content: '?';
+  color: var(--go-hint-blue);
+  font-weight: 900;
+  font-size: 14px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.hint-dot {
+  color: var(--go-hint-blue);
+  font-weight: 900;
+  font-size: 16px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ---- 侧边栏信息卡片 ---- */
+.gomoku-page .info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.gomoku-page .info-card h3 {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+}
+
+.gomoku-page .info-card h3:first-child {
+  margin-top: 0;
+}
+
+/* 玩家席位 */
+.gomoku-page .player {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.gomoku-page .player:last-child {
+  border-bottom: none;
+}
+
+.gomoku-page .player strong {
+  font-size: var(--font-size-base);
+}
+
+.gomoku-page .player span {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* 提示列表 */
+.gomoku-page .tips {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.gomoku-page .tips li {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: 4px;
+}
+
+/* 落子记录 */
+.move-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.move-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--font-size-sm);
+}
+
+.move-item:last-child {
+  border-bottom: none;
+}
+
+.move-item b {
+  min-width: 24px;
+  color: var(--color-text-muted);
+}
+
+.move-item .text-black {
+  color: var(--go-stone-black);
+}
+
+.move-item .text-white {
+  color: #888;
+}
+
+.move-item em {
+  font-style: normal;
+  color: var(--color-text-secondary);
+}
+
+.empty-note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  padding: var(--space-2);
+}
+
+/* 上一局回放 */
+.last-replay {
+  padding: var(--space-3);
+  background: rgba(0,0,0,0.02);
+  border-radius: var(--radius-md);
+}
+
+.last-replay strong {
+  display: block;
+  font-size: var(--font-size-sm);
+  margin-bottom: 4px;
+}
+
+.last-replay small {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 960px) {
+  .gomoku-page .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gomoku-board {
+    --cell: min(28px, calc((90vw - 2 * var(--pad)) / 15));
+  }
+}
+
+@media (max-width: 420px) {
+  .gomoku-hero {
+    padding: var(--space-3);
+  }
+
+  .gomoku-page .board-card {
+    padding: var(--space-3);
+  }
+
+  .gomoku-board {
+    --pad: 16px;
+    --cell: min(24px, calc((96vw - 2 * var(--pad)) / 15));
+  }
+}

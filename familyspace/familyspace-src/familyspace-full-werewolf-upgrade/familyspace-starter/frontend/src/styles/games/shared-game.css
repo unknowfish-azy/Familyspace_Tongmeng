@@ -1,0 +1,402 @@
+/* ========================================
+   FamilySpace Shared Game UI Components
+   游戏通用组件样式
+   ======================================== */
+
+/* ---- 游戏页面容器 Game Container ---- */
+.game-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-4);
+  min-height: calc(100vh - 200px);
+}
+
+.game-layout {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr 320px;
+  margin-top: var(--space-5);
+}
+
+.game-layout-wide {
+  grid-template-columns: 280px 1fr 320px;
+}
+
+.game-layout-single {
+  grid-template-columns: 1fr;
+  max-width: 800px;
+}
+
+/* ---- 游戏顶部栏 Game Header ---- */
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.game-topbar .top-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.game-topbar h1 {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+}
+
+.game-topbar .room-code {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  background: rgba(0,0,0,0.05);
+  padding: 2px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.game-topbar .top-status {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.game-topbar .top-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ---- 状态标签 Status Chips ---- */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-chip.info {
+  background: var(--color-info-light);
+  color: var(--color-info);
+}
+
+.status-chip.success {
+  background: var(--color-success-light);
+  color: #1a7a3a;
+}
+
+.status-chip.warning {
+  background: var(--color-warning-light);
+  color: #9a6a20;
+}
+
+.status-chip.danger {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+
+.status-chip.strong {
+  background: var(--color-brand-amber);
+  color: #6a4a10;
+  font-size: var(--font-size-md);
+}
+
+/* ---- 游戏侧边栏 Game Sidebar ---- */
+.game-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.game-sidebar .sidebar-card {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-sidebar h3 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-md);
+  color: var(--color-text-primary);
+}
+
+/* ---- 玩家列表 Player List ---- */
+.player-list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-fast);
+}
+
+.player-list-item:hover {
+  background: rgba(0,0,0,0.03);
+}
+
+.player-list-item.current {
+  background: var(--color-brand-amber);
+}
+
+.player-list-item.eliminated {
+  opacity: 0.5;
+  filter: grayscale(0.8);
+}
+
+.player-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  flex-shrink: 0;
+}
+
+.player-avatar.red { background: #fde8e8; color: #c0392b; }
+.player-avatar.black { background: #e8e8e8; color: #2c3e50; }
+.player-avatar.blue { background: #e8f2fb; color: #2980b9; }
+.player-avatar.green { background: #e6f9f0; color: #1a7a3a; }
+.player-avatar.gold { background: #fef3e0; color: #b8860b; }
+
+.player-avatar .crown {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: 14px;
+}
+
+/* ---- 阶段横幅 Phase Banner ---- */
+.phase-banner {
+  text-align: center;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+  letter-spacing: 1px;
+}
+
+.phase-banner.night {
+  background: linear-gradient(135deg, #161840, #2a2060);
+  color: #c8c0e0;
+}
+
+.phase-banner.day {
+  background: linear-gradient(135deg, #fff6e8, #ffeecf);
+  color: #5a4020;
+}
+
+.phase-banner.vote {
+  background: linear-gradient(135deg, #fde8e8, #f8d0d0);
+  color: #8b1a1a;
+}
+
+/* ---- 倒计时 Timer ---- */
+.game-timer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.game-timer .timer-icon {
+  font-size: var(--font-size-lg);
+}
+
+.game-timer .timer-value {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.game-timer.urgent .timer-value {
+  animation: timerUrgent 0.6s ease-in-out infinite;
+}
+
+/* ---- 游戏模态框 Game Modal ---- */
+.game-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  animation: fadeIn var(--transition-fast) forwards;
+}
+
+.game-modal {
+  background: var(--color-surface-strong);
+  border-radius: var(--radius-xl);
+  padding: var(--space-7);
+  min-width: 320px;
+  max-width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-dialog);
+  animation: resultSlideIn var(--transition-bounce) forwards;
+}
+
+.game-modal h2 {
+  margin: 0 0 var(--space-4);
+  text-align: center;
+  font-size: var(--font-size-2xl);
+}
+
+.game-modal .modal-body {
+  margin-bottom: var(--space-5);
+}
+
+.game-modal .modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ---- 操作按钮区 Action Buttons ---- */
+.action-row {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.action-row.centered {
+  justify-content: center;
+}
+
+.game-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.game-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.game-btn:active {
+  transform: translateY(0);
+}
+
+.game-btn.primary {
+  background: linear-gradient(135deg, var(--color-brand-purple), var(--color-brand-purple-deep));
+  color: white;
+}
+
+.game-btn.danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.game-btn.warning {
+  background: var(--color-warning);
+  color: white;
+}
+
+.game-btn.ghost {
+  background: rgba(255,255,255,0.6);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-line);
+}
+
+/* ---- 提示和消息 Alerts ---- */
+.game-alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-3);
+  font-size: var(--font-size-base);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.game-alert.info { background: var(--color-info-light); color: #2a5a8a; }
+.game-alert.success { background: var(--color-success-light); color: #1a7a3a; }
+.game-alert.warning { background: var(--color-warning-light); color: #9a6a20; }
+.game-alert.error { background: var(--color-danger-light); color: #8b1a1a; }
+
+/* ---- 空状态 Empty State ---- */
+.empty-state {
+  text-align: center;
+  padding: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+.empty-state .empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-3);
+  opacity: 0.5;
+}
+
+/* ---- 操作日志/回放列表 Action Log ---- */
+.action-log {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.action-log .log-item {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.action-log .log-item:last-child {
+  border-bottom: none;
+}
+
+/* ---- 响应式 Responsive ---- */
+@media (max-width: 1100px) {
+  .game-layout,
+  .game-layout-wide {
+    grid-template-columns: 1fr;
+  }
+
+  .game-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .game-layout {
+    gap: var(--space-3);
+  }
+
+  .game-topbar {
+    padding: var(--space-3);
+  }
+
+  .game-topbar .top-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .game-modal {
+    padding: var(--space-4);
+    min-width: auto;
+    width: 95vw;
+  }
+}

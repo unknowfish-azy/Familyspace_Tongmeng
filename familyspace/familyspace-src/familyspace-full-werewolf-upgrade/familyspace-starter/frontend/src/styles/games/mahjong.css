@@ -1,0 +1,353 @@
+/* ========================================
+   Mahjong Game Styles — 大众麻将
+   麻将专属样式
+   ======================================== */
+
+/* ---- 页面基础 ---- */
+.mahjong-page {
+  padding: var(--space-4);
+}
+
+.mahjong-hero {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-4);
+  box-shadow: var(--shadow-card);
+}
+
+.mahjong-hero h1 {
+  margin: 0 0 8px;
+  font-size: var(--font-size-3xl);
+}
+
+.mahjong-hero p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* ---- 布局 ---- */
+.mahjong-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: var(--space-4);
+}
+
+/* ---- 牌桌卡片 ---- */
+.mahjong-page .table-card {
+  background: radial-gradient(ellipse at center, #2a8a5a 0%, var(--mj-felt) 50%, var(--mj-felt-dark) 100%);
+  color: white;
+  border-radius: var(--radius-xl);
+  box-shadow:
+    inset 0 2px 30px rgba(0,0,0,0.2),
+    0 16px 40px rgba(0,0,0,0.2);
+  border: 3px solid #3a1a0a;
+  overflow: hidden;
+}
+
+.mahjong-page .table-card h2,
+.mahjong-page .table-card h3,
+.mahjong-page .table-card p {
+  color: rgba(255,255,255,0.9);
+}
+
+.mahjong-page .table-card strong {
+  color: var(--wolf-gold);
+}
+
+/* 房间头 */
+.room-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.room-head h2 {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.room-head p {
+  margin: 4px 0 0;
+  font-size: var(--font-size-sm);
+  opacity: 0.7;
+}
+
+/* ---- 麻将桌面 ---- */
+.mahjong-table {
+  min-height: 300px;
+  padding: var(--space-4) 0;
+  position: relative;
+}
+
+/* Bot 座位 */
+.bot-seat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: rgba(0,0,0,0.25);
+  border-radius: var(--radius-md);
+  min-width: 120px;
+}
+
+.bot-seat .bot-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-round);
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.bot-seat.top {
+  margin: 0 auto var(--space-3);
+  justify-content: center;
+}
+
+.middle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.bot-seat.left,
+.bot-seat.right {
+  flex-direction: column;
+  text-align: center;
+}
+
+/* 弃牌池 */
+.discard-pool {
+  flex: 1;
+  min-height: 80px;
+  padding: var(--space-3);
+  background: rgba(0,0,0,0.15);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.discard-pool h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  opacity: 0.7;
+}
+
+.discard-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: center;
+}
+
+/* ---- 麻将牌 Mahjong Tile ---- */
+.mj-tile {
+  width: 40px;
+  height: 54px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #fefcf6, var(--mj-tile-bone) 60%, #d8d0b8);
+  border: 1px solid #c0b898;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+  box-shadow: 1px 2px 4px rgba(0,0,0,0.15);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.mj-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 2px 4px 8px rgba(0,0,0,0.25);
+}
+
+.mj-tile:active {
+  transform: translateY(0);
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+}
+
+/* 花色颜色 */
+.mj-tile.wan { color: var(--mj-wan); }
+.mj-tile.tiao { color: var(--mj-tiao); }
+.mj-tile.tong { color: var(--mj-tong); }
+.mj-tile.zi { color: var(--mj-zi); font-size: 16px; }
+
+/* 手牌 */
+.mj-tile.hand-tile {
+  width: 44px;
+  height: 60px;
+  font-size: 15px;
+}
+
+.mj-tile.hand-tile.selected {
+  transform: translateY(-18px);
+  box-shadow: 0 6px 16px rgba(74, 144, 217, 0.4);
+  border-color: var(--go-hint-blue);
+}
+
+.mj-tile.hand-tile.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* 小牌（弃牌池） */
+.mj-tile.mini {
+  width: 32px;
+  height: 44px;
+  font-size: 11px;
+}
+
+/* 新摸的牌 */
+.mj-tile.just-drawn {
+  animation: tileDraw var(--transition-normal) forwards;
+}
+
+/* ---- 玩家手牌区 ---- */
+.my-hand {
+  padding: var(--space-3) var(--space-4);
+  background: rgba(255,255,255,0.9);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  margin-top: var(--space-4);
+}
+
+.hand-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.hand-toolbar b {
+  color: var(--color-text-primary);
+}
+
+.hand-toolbar .hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-left: auto;
+}
+
+.my-hand .tiles {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ---- 思考横幅 ---- */
+.thinking-banner {
+  text-align: center;
+  padding: var(--space-2) var(--space-4);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  animation: pulse 2s ease-in-out infinite;
+  margin-bottom: var(--space-3);
+}
+
+/* ---- 侧边栏 ---- */
+.mahjong-layout .info-card {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* ---- 碰/杠/吃/胡 操作提示 ---- */
+.claim-buttons {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: center;
+  padding: var(--space-3);
+  background: rgba(240, 192, 64, 0.15);
+  border-radius: var(--radius-md);
+  margin: var(--space-2) 0;
+}
+
+.claim-btn {
+  padding: 8px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.claim-btn.hu { background: #e74c3c; color: white; }
+.claim-btn.kong { background: #f39c12; color: white; }
+.claim-btn.pung { background: #3498db; color: white; }
+.claim-btn.chi { background: #2ecc71; color: white; }
+.claim-btn.pass { background: rgba(0,0,0,0.1); color: #666; }
+
+.claim-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+
+/* ---- 听牌指示 ---- */
+.tenpai-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #ffd700, #ffaa00);
+  color: #3a2010;
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* ---- 响应式 ---- */
+@media (max-width: 960px) {
+  .mahjong-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .mj-tile.hand-tile {
+    width: 38px;
+    height: 52px;
+    font-size: 13px;
+  }
+
+  .middle-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bot-seat.left,
+  .bot-seat.right {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 640px) {
+  .mj-tile {
+    width: 34px;
+    height: 46px;
+    font-size: 12px;
+  }
+
+  .mj-tile.hand-tile {
+    width: 34px;
+    height: 46px;
+    font-size: 12px;
+  }
+
+  .mj-tile.mini {
+    width: 26px;
+    height: 36px;
+    font-size: 10px;
+  }
+}

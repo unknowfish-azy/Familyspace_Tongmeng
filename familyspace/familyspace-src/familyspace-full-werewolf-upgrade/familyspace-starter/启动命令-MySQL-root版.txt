@@ -1,0 +1,39 @@
+FamilySpace MySQL root 版启动顺序
+
+项目根目录示例：
+D:\familyspace-mysql-root-ready\familyspace-full-werewolf-upgrade\familyspace-starter
+
+一、初始化永久目录，只需一次：
+mkdir D:\familyspace-data
+mkdir D:\familyspace-data\db
+mkdir D:\familyspace-data\uploads
+mkdir D:\familyspace-data\backup
+mkdir D:\familyspace-data\logs
+
+二、启动 MySQL：
+net start MySQL80
+
+三、启动后端：
+cd /d D:\familyspace-mysql-root-ready\familyspace-full-werewolf-upgrade\familyspace-starter\backend
+set "JAVA_HOME=C:\Program Files (x86)\JAVA\jdk17"
+set "PATH=%JAVA_HOME%\bin;%PATH%"
+mvn clean spring-boot:run
+
+四、启动前端：
+cd /d D:\familyspace-mysql-root-ready\familyspace-full-werewolf-upgrade\familyspace-starter\frontend
+npm install
+npm run dev
+
+五、本地访问：
+http://localhost:5173
+
+六、后端健康检查：
+http://localhost:8080/actuator/health
+
+七、固定公网：
+cloudflared tunnel run familyspace
+
+八、数据库连接：
+MySQL 127.0.0.1:3306/familyspace
+username=root
+password=password

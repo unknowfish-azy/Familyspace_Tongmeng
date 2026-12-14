@@ -1,0 +1,97 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: familyspace-backend
+
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: "jdbc:h2:file:./data/familyspace;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=TRUE"
+    username: sa
+    password: ""
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: false
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 120MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  data:
+    db-dir: "./data/db"
+    backup-dir: "./data/backup"
+
+  admin:
+    enabled: true
+    email: "admin@familyspace.local"
+    password: "Admin123456"
+    public-id: "000001"
+    nickname: "FamilySpaceSuperAdmin"
+
+  jwt:
+    secret: "FamilySpace_JWT_Secret_ChangeMe_AtLeast_32_Bytes_2026"
+    expiration-minutes: 10080
+
+  upload:
+    dir: "./data/uploads"
+    public-path: /uploads/
+
+  mail:
+    enabled: false
+    dev-return-code: true
+    code-expire-minutes: 10
+
+  oauth:
+    wechat:
+      client-id: "disabled"
+      client-secret: "disabled"
+      redirect-uri: "disabled"
+    qq:
+      client-id: "disabled"
+      client-secret: "disabled"
+      redirect-uri: "disabled"
+
+  ai:
+    enabled: true
+    default-provider: local
+    daily-limit-normal: 50
+    daily-limit-admin: 200
+    providers:
+      deepseek:
+        enabled: false
+        api-key: ""
+        endpoint: "https://api.deepseek.com/chat/completions"
+        model: "deepseek-chat"
+      doubao:
+        enabled: false
+        api-key: ""
+        endpoint: ""
+        model: ""
+      yuanbao:
+        enabled: false
+        api-key: ""
+        endpoint: ""
+        model: ""
+
+logging:
+  level:
+    com.familyspace: info

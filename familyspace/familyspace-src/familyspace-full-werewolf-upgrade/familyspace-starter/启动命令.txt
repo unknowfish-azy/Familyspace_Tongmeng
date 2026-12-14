@@ -1,0 +1,61 @@
+【重要】
+本版本已经固定数据库目录：D:\familyspace-data\db
+本版本已经固定上传目录：D:\familyspace-data\uploads
+以后更新项目时不要删除 D:\familyspace-data
+公网固定建议使用：https://app.你的域名.com
+
+【第一次运行：初始化永久数据目录】
+双击：scripts\00-初始化永久数据目录.bat
+
+【后端启动】
+cd /d D:\familyspace-room-name-sync-persistent\familyspace-full-werewolf-upgrade\familyspace-starter\backend
+set "JAVA_HOME=C:\Program Files (x86)\JAVA\jdk17"
+set "PATH=%JAVA_HOME%\bin;%PATH%"
+mvn clean spring-boot:run
+
+也可以双击：scripts\01-启动后端-永久数据库.bat
+
+【前端启动】
+cd /d D:\familyspace-room-name-sync-persistent\familyspace-full-werewolf-upgrade\familyspace-starter\frontend
+npm install
+npm run dev
+
+也可以双击：scripts\02-启动前端.bat
+
+【固定公网 Cloudflare】
+第一次配置：
+cloudflared tunnel login
+cloudflared tunnel create familyspace
+cloudflared tunnel route dns familyspace app.你的域名.com
+notepad C:\Users\33908\.cloudflared\config.yml
+
+以后启动固定公网：
+cloudflared tunnel run familyspace
+
+也可以双击：scripts\03-启动固定公网Cloudflare.bat
+
+【访问】
+本地：http://localhost:5173
+固定公网：https://app.你的域名.com
+
+【备份数据】
+双击：scripts\04-备份永久数据库.bat
+
+【从旧项目迁移数据】
+双击：scripts\05-从旧项目迁移H2数据库到永久目录.bat
+
+【说明】
+Node.js 不需要单独打开，npm run dev 会自动使用 Node.js。
+Redis 当前不是必须启动，后续做在线状态、排行榜、验证码缓存、房间缓存时再接入。
+
+【本轮新增】
+前端 Vue 初始化：双击 scripts\06-前端Vue初始化.bat
+查看管理员账号：双击 scripts\07-查看管理员账号.bat
+阿里云部署说明：deploy\aliyun\README-阿里云服务器部署说明.md
+本轮整改说明：docs\本轮整改说明-数据保存-管理员-Bot-阿里云.md
+
+【默认管理员】
+登录类型：邮箱
+账号：admin@familyspace.local
+密码：Admin123456
+玩家ID：000001

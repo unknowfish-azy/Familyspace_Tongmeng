@@ -1,0 +1,100 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: familyspace-backend
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: "jdbc:mysql://127.0.0.1:3306/familyspace?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=utf8&connectionCollation=utf8mb4_unicode_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true"
+    username: familyuser
+    password: FamilySpace@123456
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 120MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  data:
+    db-dir: "/opt/familyspace-data/db"
+    backup-dir: "/opt/familyspace-data/backup"
+
+  admin:
+    enabled: true
+    email: "admin@familyspace.local"
+    password: "Admin123456"
+    public-id: "000001"
+    nickname: "FamilySpace终极管理员"
+
+  jwt:
+    secret: "FamilySpace_JWT_Secret_ChangeMe_AtLeast_32_Bytes_2026"
+    expiration-minutes: 10080
+
+  upload:
+    dir: "/opt/familyspace-data/uploads"
+    public-path: /uploads/
+
+  mail:
+    # 没配置 SMTP 时，验证码会写入服务器日志；调试可改 true 让接口返回 devCode。
+    dev-return-code: false
+    code-expire-minutes: 10
+
+  ai:
+    enabled: true
+    provider: "LOCAL_RULE_AI"
+    default-provider: "local"
+    fallback-provider: "local"
+    limits:
+      user-daily: 50
+      admin-daily: 200
+      super-admin-daily: 10000
+    deepseek:
+      enabled: false
+      api-key: "替换为 DeepSeek Key"
+      endpoint: "https://api.deepseek.com/chat/completions"
+    providers:
+      deepseek:
+        enabled: false
+        api-key: "替换为 DeepSeek Key"
+        endpoint: "https://api.deepseek.com/chat/completions"
+        model: "deepseek-chat"
+      doubao:
+        enabled: false
+        api-key: "替换为豆包 Key"
+        endpoint: "替换为豆包 OpenAI兼容接口地址"
+        model: "替换为豆包模型名"
+      yuanbao:
+        enabled: false
+        api-key: "替换为元宝 Key"
+        endpoint: "替换为元宝 OpenAI兼容接口地址"
+        model: "替换为元宝模型名"
+
+  oauth:
+    wechat:
+      client-id: "disabled"
+      client-secret: "disabled"
+      redirect-uri: "disabled"
+    qq:
+      client-id: "disabled"
+      client-secret: "disabled"
+      redirect-uri: "disabled"
+
+logging:
+  level:
+    com.familyspace: info

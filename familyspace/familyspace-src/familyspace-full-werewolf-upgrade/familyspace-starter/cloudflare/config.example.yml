@@ -1,0 +1,14 @@
+# 固定公网域名 Cloudflare Named Tunnel 示例配置
+# 第一次配置后，以后不要再用 cloudflared tunnel --url http://localhost:5173
+# 以后固定使用：cloudflared tunnel run familyspace
+#
+# 注意：把 app.你的域名.com 替换成你实际购买并接入 Cloudflare 的域名，
+# 例如 app.familyspace-game.com 或 app.familyspace.cn。
+
+tunnel: <你的隧道UUID>
+credentials-file: C:\Users\33908\.cloudflared\<你的隧道UUID>.json
+
+ingress:
+  - hostname: app.你的域名.com
+    service: http://localhost:5173
+  - service: http_status:404
