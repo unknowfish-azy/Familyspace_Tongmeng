@@ -15,10 +15,13 @@
 - [快速开始](#快速开始)
 - [配置说明](#配置说明)
 - [数据库](#数据库)
-- [管理员体系](#管理员体系)
+- [用户注册与登录](#用户注册与登录)
+- [管理员体系与账号管理](#管理员体系与账号管理)
 - [API 概览](#api-概览)
 - [部署说明](#部署说明)
+- [源码包下载](#源码包下载)
 - [配套资料](#配套资料)
+- [项目评估：优点、不足与改进](#项目评估优点不足与改进)
 - [安全与隐私说明](#安全与隐私说明)
 - [常见问题](#常见问题)
 - [许可证](#许可证)
@@ -215,18 +218,97 @@ JPA 采用 `ddl-auto: update`，首次启动会自动补齐表结构。运行数
 
 ---
 
-## 管理员体系
+## 用户注册与登录
+
+账号体系以**真实邮箱 + 邮箱验证码**为核心，配合系统生成的唯一玩家 ID 与 JWT 无状态会话。
+
+### 注册流程
+
+1. **获取验证码** `POST /api/auth/email/code`（别名 `/api/auth/verification-code/request`）
+   - 校验邮箱格式，**拒绝临时邮箱域名**（mailinator / 10minutemail / tempmail / guerrillamail / yopmail）。
+   - 注册用途下校验该邮箱**未被占用**，且**未曾绑定被封禁账号**（封禁邮箱不可再次注册）。
+   - 同一邮箱 **1 分钟内只允许发送 1 次**；验证码为 6 位随机数字，默认 **10 分钟**有效（`app.mail.code-expire-minutes` 可调）。
+   - 记录请求 IP 与 User-Agent（`device_hint`）用于风控排查。
+2. **提交注册** `POST /api/auth/email/register`（别名 `/api/auth/account/register`）
+   - 参数：`email`、`password`（6–40 位）、`nickname`（可选，≤80 字）、`verificationCode`（4–8 位）。
+   - 服务端**校验并消费**验证码（一次性，`usedAt` 标记），随后创建账号：
+     - 生成唯一 **6 位玩家 ID**（`publicId`，范围 100000–999999，冲突自动重试）。
+     - 密码使用 **BCrypt** 加密存储；`role=USER`、`status=1`、`emailVerified=true`。
+     - 自动创建默认 `UserProfile`（昵称默认「Family 用户」，`familyRole=朋友`）。
+   - 返回 `AuthResponse`：`userId`、`publicId`、`email`、`role`、`status` 与 **JWT**。
+
+### 登录流程
+
+- 接口：`POST /api/auth/email/login`（别名 `/api/auth/account/login`、`/api/auth/admin/login`）。
+- 参数：`account`（邮箱或 6 位玩家 ID）、`password`、`loginType`（`AUTO` / `EMAIL` / `ID` / `ADMIN`）。
+- `ADMIN` 类型仅允许 `ADMIN` / `SUPER_ADMIN` 角色登录，便于管理端复用同一入口。
+- 校验逻辑：BCrypt 比对密码 → 账号状态（`status != 1` 时拒绝并返回封禁原因）→ 必要时补齐 `publicId` → 签发 JWT。
+- **JWT**：`HS256` 签名，`sub` 为用户 ID，附带 `email` 声明，默认有效期 **10080 分钟（7 天）**，可通过 `JWT_SECRET` 与 `app.jwt.expiration-minutes` 配置。
+- 安全框架为**无状态**（`SessionCreationPolicy.STATELESS`、CSRF 关闭），由 `JwtAuthFilter` 解析 `Authorization: Bearer <token>` 并写入 `SecurityContext`。
+
+### 邮件发送
+
+`EmailSenderService` 支持**双 SMTP 兜底**：优先 QQ 邮箱（`smtp.qq.com:465`），失败后自动尝试网易邮箱（`smtp.163.com:465`），均使用 SMTPS + 15 秒超时。未配置 SMTP 时验证码只写入数据库并打印到后端日志，接口返回提示；本地调试可设 `app.mail.dev-return-code=true` 让响应携带 `devCode`。
+
+### 第三方登录（QQ / 微信）
+
+QQ / 微信 OAuth 入口当前**已停用**：`/api/auth/qq/mock-login`、`/api/auth/wechat/mock-login` 直接返回「请使用真实邮箱验证码注册」的提示，`app.oauth.*` 配置位保留，防止恶意刷小号。
+
+### 相关代码
+
+| 类 | 职责 |
+| --- | --- |
+| `auth/AuthController` | 注册 / 登录 / 验证码接口 |
+| `auth/AuthService` | 注册、登录、玩家 ID 生成 |
+| `auth/EmailVerificationService` | 验证码生成、限流、校验与消费、临时邮箱黑名单 |
+| `auth/EmailSenderService` | QQ / 网易双 SMTP 发信 |
+| `security/TokenService` / `JwtAuthFilter` | JWT 签发与请求鉴权 |
+| `config/SecurityConfig` | 无状态安全策略、放行路径、BCrypt |
+| `user/UserAccount` / `UserProfile` | 账号与资料实体 |
+
+---
+
+## 管理员体系与账号管理
+
+### 角色模型
 
 | 角色 | 权限 |
 | --- | --- |
-| `SUPER_ADMIN` | 终极管理员：分派管理员、全站管理、房间批量清理、最高 AI 额度 |
-| `ADMIN` | 分派管理员：用户管理、申诉处理、房间治理 |
+| `SUPER_ADMIN` | 终极管理员：分派 / 撤销管理员、全站管理、房间批量清理、最高 AI 额度 |
+| `ADMIN` | 分派管理员：用户管理、封禁 / 禁言、申诉处理、房间治理 |
 | `USER` | 普通用户 |
 
-内置终极管理员（本地默认，生产环境请修改）：
-- 邮箱：`admin@familyspace.local`
-- 密码：`Admin123456`
-- 管理后台：登录后访问 `/admin`
+**内置终极管理员**（启动时由 `BootstrapDataInitializer` 自动创建 / 校正，生产环境请用环境变量覆盖）：
+
+- 邮箱：`admin@familyspace.local`（`ADMIN_EMAIL`）
+- 密码：`Admin123456`（`ADMIN_PASSWORD`）
+- 玩家 ID：`000001`（`app.admin.public-id`，冲突时自动分配 6 位号段）
+- 昵称：`FamilySpace终极管理员`；管理后台：登录后访问 `/admin`
+
+### 账号管理接口（`/api/admin/**`）
+
+| 接口 | 说明 | 所需角色 |
+| --- | --- | --- |
+| `GET /users` | 用户列表（按创建时间倒序，最多 100 条） | ADMIN+ |
+| `POST /admins` | 指派管理员：可传入 `email`（不存在则新建账号）+ 可选 `publicId` / `password`（≥6 位） | SUPER_ADMIN |
+| `DELETE /admins/{publicId}` | 撤销管理员（降级为 USER，并重置其密码为随机串） | SUPER_ADMIN |
+| `POST /users/ban` | 封禁账号（记录原因与时间，`status=0`） | ADMIN+ |
+| `POST /users/{publicId}/unban` | 解封账号 | ADMIN+ |
+| `POST /users/mute` | 禁言（1 分钟–30 天，`mutedUntil`） | ADMIN+ |
+| `POST /password` | 修改本人密码（校验旧密码，新密码 ≥6 位且两次一致） | 登录即可 |
+| `GET /appeals` / `POST /appeals` | 申诉列表 / 提交申诉 | ADMIN+ / 登录即可 |
+| `POST /appeals/{id}/handle` | 处理申诉（`APPROVED` 时自动解封账号） | ADMIN+ |
+| `POST /ai/chat` | 管理端 AI 助手（本地规则，预留 DeepSeek / 豆包接入） | ADMIN+ |
+
+### 游戏房间治理
+
+- `GET /rooms`：房间统计（总数 / `WAITING` / `PLAYING` / `FINISHED`），并列出**闲置房间**（已结束，或等待超 30 分钟）。
+- `DELETE /rooms/cleanup`：批量清理，模式 `finished`（已结束）/ `idle`（超 30 分钟无人）/ `all-idle`（两者），清理时级联删除对局记录与玩家记录。
+- `DELETE /rooms/{roomId}`：删除指定房间。
+
+### 权限校验说明
+
+管理接口统一在服务层通过 `AdminService.requireAdmin` / `requireSuperAdmin` 校验角色；`SUPER_ADMIN` 受保护操作（撤销超管、封禁超管）会被显式拒绝。JWT 过滤器本身对所有用户授予 `ROLE_USER`，管理权限不依赖方法级注解——这是当前实现的特点，也是后续可加固的点（见[项目评估](#项目评估优点不足与改进)）。
 
 ---
 
@@ -261,6 +343,29 @@ WebSocket 端点由 `WebSocketConfig` 配置，前端通过 `composables/useGame
 
 ---
 
+## 源码包下载
+
+仓库根目录提供开箱即用的源码压缩包：
+
+| 文件 | 说明 |
+| --- | --- |
+| `familyspace-source.zip` | **干净源码包**：仅含源码、配置、脚本与文档（主项目 + 本 README），不含 `node_modules` / `target` / `dist` / 备份 / 运行数据，配置已脱敏 |
+
+下载后使用：
+
+```bash
+unzip familyspace-source.zip
+cd familyspace-starter
+# 后端
+cd backend && mvn clean spring-boot:run
+# 前端（另开终端）
+cd frontend && npm install && npm run dev
+```
+
+> 说明：本地另有一份 303MB 的完整归档 `familyspace.zip`（含 `node_modules`、构建产物、运行日志与数据库备份），因**包含真实邮箱、验证码、明文密钥与个人隐私数据**，未纳入公开仓库。需要离线完整包时请向维护者单独索取。
+
+---
+
 ## 配套资料
 
 - `题库错题管理系统.zip`：另一独立项目归档（与 FamilySpace 主项目无关）。
@@ -270,11 +375,58 @@ WebSocket 端点由 `WebSocketConfig` 配置，前端通过 `composables/useGame
 
 ---
 
+## 项目评估：优点、不足与改进
+
+> 基于当前代码实现的客观评估，供继续完善时参考。
+
+### 优点
+
+- **功能覆盖完整**：账号体系、好友、群组、聊天、朋友圈、5 款棋牌/狼人杀、AI 助手、管理后台、部署运维一条龙。
+- **工程化程度高**：邮箱验证码（限流 + 临时邮箱黑名单 + 一次性消费）、双 SMTP 兜底、BCrypt、JWT、环境变量脱敏、封禁/禁言/申诉闭环。
+- **可移植性好**：MySQL / PostgreSQL / H2 三套 schema，JPA `ddl-auto: update` 自动补表；本地 / Docker / 阿里云 / Cloudflare Tunnel 多种部署路径。
+- **扩展性设计**：AI 多模型可插拔 + 本地规则回落、游戏 Bot 插件化、WebSocket 实时通信、前端组件化（Pinia / 组合式函数）。
+- **安全意识**：封禁邮箱不可复注册、管理员越权保护、敏感配置环境变量化、游戏操作日志留痕。
+
+### 不足与风险
+
+1. **JWT 缺少失效机制**：无刷新令牌、无黑名单，令牌在过期前始终有效（默认 7 天），登出/改密后旧令牌仍可用。
+2. **管理权限依赖服务层手写校验**：未使用 Spring Security 方法级授权（`@PreAuthorize`），新增接口时容易遗漏鉴权。
+3. **登录无防爆破**：无失败次数限制、锁定或图形验证码，仅靠 BCrypt 慢哈希缓解。
+4. **无密码找回流程**：普通用户忘记密码只能由管理员在后台重置/改密，缺少邮箱找回链接。
+5. **验证码限流维度单一**：仅按邮箱 1 分钟限流，缺少 IP / 设备维度限制。
+6. **默认凭据偏弱**：配置中仍保留 `Admin123456` 等默认值（虽支持环境变量覆盖），生产环境易被忽视。
+7. **数据库结构靠 JPA 自动更新**：`ddl-auto: update` 不适合生产，缺少 Flyway / Liquibase 迁移版本管理。
+8. **缺少测试与 CI**：后端无单元 / 集成测试，前端无组件测试，无自动化流水线。
+9. **管理操作无审计日志**：管理员的封禁、指派、清理等操作未落审计表，难以追责。
+10. **AI 与 Bot 部分为规则实现**：游戏 Bot / 法官台词等以本地规则为主，真实模型能力有限；AI 助手在外部模型不可用时功能降级。
+11. **前端为纯 JavaScript**：无 TypeScript 类型约束，大型迭代时维护成本上升。
+12. **单点部署**：房间 / WebSocket 状态在单机内存，未做 Redis 等分布式会话与水平扩展。
+13. **狼人杀为文字流程版**：尚无实时语音、麦序、私密身份下发等商用级能力。
+14. **部分硬编码上限**：用户列表、房间统计等固定取前 50 / 100 条，数据量增长后需分页改造。
+
+### 后续改进方向
+
+| 优先级 | 改进项 | 建议方案 |
+| --- | --- | --- |
+| 高 | 令牌失效与刷新 | 引入 Refresh Token + Redis 黑名单，支持登出与改密后旧令牌作废 |
+| 高 | 管理授权体系 | 改用 `@PreAuthorize("hasRole('ADMIN')")` + 细粒度 RBAC，统一在安全层校验 |
+| 高 | 登录防爆破 | 失败次数锁定 + 图形验证码 / 短信验证码，异常登录提醒 |
+| 高 | 密码找回 | 邮箱重置链接（一次性 token）+ 前端流程 |
+| 中 | 数据库迁移 | 引入 Flyway，schema 变更纳入版本管理，生产关闭 `ddl-auto: update` |
+| 中 | 审计与可观测 | 管理操作审计表、关键行为日志、监控告警 |
+| 中 | 测试与 CI | 后端 JUnit + Testcontainers，前端 Vitest，接入 GitHub Actions |
+| 中 | 对象存储 | 落地 MinIO / 阿里云 OSS，替换本地磁盘存储 |
+| 中 | 分布式扩展 | Redis 会话 / 房间状态，WebSocket 多实例广播（STOMP broker relay） |
+| 低 | 前端 TS 化 | 逐步迁移 TypeScript，补充组件测试 |
+| 低 | 商用能力 | 实时语音（WebRTC）、麦序、私密身份下发、完整风控 |
+
+---
+
 ## 安全与隐私说明
 
 - 源码中原有的**明文 API Key、数据库密码、JWT 密钥等敏感信息已替换为环境变量占位符**；配置默认值仅用于本地开发。
 - `backend/target/`（含编译后的旧配置副本）、`frontend/node_modules/`、`frontend/dist/`、运行数据目录等已通过 `.gitignore` 排除，不会进入仓库。
-- 超大归档 `familyspace.zip` 因超过 GitHub 单文件 100MB 限制且包含脱敏前旧代码，未纳入仓库；其源码内容已完整恢复到 `frontend/src` 与后端源码中。
+- 超大归档 `familyspace.zip`（303MB，含 `node_modules`、构建产物与脱敏前旧代码）因超过 GitHub 单文件 100MB 限制且**包含隐私数据**，未纳入仓库；仓库改提供清理后的 `familyspace-source.zip` 供下载。
 - 所有包含个人信息的课程汇报资料、实验报告与数据库运行备份（`*.sql`）均已排除，不会出现在仓库及其提交历史中。
 - 若你发现任何疑似遗留的密钥，请及时通过环境变量覆盖，并联系维护者处理。
 
